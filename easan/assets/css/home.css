@@ -29,8 +29,13 @@ a:focus-visible{outline:2px solid;outline-offset:-2px}
  }
 }
 @media(max-width:740px){
- .work{grid-template-columns:minmax(0,1fr);gap:22px}
- nav{grid-template-rows:none;grid-auto-rows:minmax(46px,auto)}
+ .work{grid-template-columns:minmax(0,1fr);gap:22px;container-type:inline-size}
+ /* Leave 44px below the photo in addition to the main padding, when space permits. */
+ .work nav{
+   --row-height:clamp(46px,calc((var(--room, 0px) - 22px - 1px - 100cqw * 2 / 3 - 44px) / 5),68px);
+   grid-template-rows:none;
+   grid-auto-rows:minmax(var(--row-height),auto);
+ }
  a{padding-block:9px}.en{font-size:clamp(26px,7vw,46px)}
 }
 
