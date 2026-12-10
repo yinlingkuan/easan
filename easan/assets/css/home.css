@@ -33,3 +33,7 @@ a:focus-visible{outline:2px solid;outline-offset:-2px}
  nav{grid-template-rows:none;grid-auto-rows:minmax(46px,auto)}
  a{padding-block:9px}.en{font-size:clamp(26px,7vw,46px)}
 }
+
+.work .photo{border:0;padding:0}
+.work .photo:focus-visible{z-index:1;outline-offset:2px}
+.work .photo img{display:block;width:100%;height:100%;object-fit:contain;grid-area:1/1}
