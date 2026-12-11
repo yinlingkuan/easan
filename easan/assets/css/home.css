@@ -11,9 +11,9 @@ h1{margin:clamp(17px,2.1vw,44px) 0 clamp(22px,2.55vw,48px);line-height:0}
 h1 img{display:block;width:100%;height:auto;}
 .work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(26px,5.9vw,130px);align-items:stretch}
 .photo{position:relative;align-self:start;width:100%;aspect-ratio:3/2;background:#ededed;margin:0;display:grid;place-items:center;min-width:0;overflow:hidden}
-nav{display:grid;grid-template-rows:repeat(5,minmax(0,1fr));border-bottom:1px solid;min-width:0}
-a{color:inherit;text-decoration:none;min-width:0;display:flex;align-items:baseline;align-content:center;flex-wrap:wrap;justify-content:space-between;gap:0 8px;border-top:1px solid #aaa;padding:3px 0;}
-a:first-child{border-color:currentColor}
+nav{display:grid;grid-template-rows:repeat(5,minmax(0,1fr));border-bottom:1px solid #353535;min-width:0}
+a{color:inherit;text-decoration:none;min-width:0;display:flex;align-items:baseline;align-content:center;flex-wrap:wrap;justify-content:space-between;gap:0 8px;border-top:1px solid #d6d6d6;padding:3px 0;}
+.work nav a:first-child{border-top-color:#353535}
 a:focus-visible{outline:2px solid;outline-offset:-2px}
 @media(hover:hover){a:hover .en,a:hover .zh{text-decoration:underline;text-underline-offset:.13em;text-decoration-thickness:1px}}
 .en{font-size:clamp(24px,3.1vw,78px);line-height:1.03;letter-spacing:-.056em}
@@ -31,9 +31,21 @@ a:focus-visible{outline:2px solid;outline-offset:-2px}
  }
  .work nav a{
    display:grid;
-   grid-template-columns:minmax(0,clamp(170px,22vw,460px)) auto;
+   grid-template-columns:clamp(152px,18vw,382px) auto minmax(0,1fr);
    justify-content:start;
  }
+ .work nav .en{font-size:clamp(22px,2.65vw,66px)}
+ .work nav .zh{font-size:clamp(14px,1.1vw,24px)}
+ .work nav a::after{
+   content:"→" / "";
+   justify-self:end;
+   align-self:center;
+   padding-right:2px;
+   color:#737373;
+   font-size:clamp(15px,.9vw,18px);
+   line-height:1;
+ }
+ .work nav a:hover::after,.work nav a:focus-visible::after{color:#141414}
 }
 @media(width < 741px){
  main{--edge:10px;--section-gap:clamp(10px,calc(10px + (100svh - 568px) * .09),44px)}
