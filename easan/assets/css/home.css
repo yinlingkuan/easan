@@ -2,7 +2,7 @@
 *{box-sizing:border-box}
 html{color-scheme:light}
 body{margin:0;background:#fff;color:#141414;font-family:Arial,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif}
-main{--edge:clamp(6px,.72vw,14px);margin:0 var(--edge);padding-block:clamp(13px,1.3vw,27px) 18px;}
+main{margin-inline:var(--edge);padding-block:var(--edge)}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px}
 header img{filter:brightness(0);display:block;width:clamp(58px,5.7vw,106px);height:auto}
 .credit{font-size:clamp(12px,1.03vw,19px);line-height:1.2;white-space:nowrap;}
@@ -21,6 +21,8 @@ a:focus-visible{outline:2px solid;outline-offset:-2px}
 
 /* Size the photo by the available height and give the navigation the remaining width. */
 @media(min-width:741px){
+ main{--edge:clamp(20px,1.8vw,32px)}
+ h1{margin-bottom:calc(clamp(22px,2.55vw,48px) + 26px)}
  .work{
    --min-height:max(230px,19vw);
    --photo-width:clamp(calc(var(--min-height) * 1.5),calc(var(--room,100vh) * 1.5),calc((100% - clamp(26px,5.9vw,130px)) / 2.25 * 1.25));
@@ -34,10 +36,11 @@ a:focus-visible{outline:2px solid;outline-offset:-2px}
  }
 }
 @media(width < 741px){
- .work{grid-template-columns:minmax(0,1fr);gap:22px;container-type:inline-size}
- /* Leave 44px below the photo in addition to the main padding, when space permits. */
+ main{--edge:10px;--section-gap:clamp(10px,calc(10px + (100svh - 568px) * .09),44px)}
+ h1{margin-bottom:var(--section-gap)}
+ .work{grid-template-columns:minmax(0,1fr);gap:var(--section-gap);container-type:inline-size}
  .work nav{
-   --row-height:clamp(46px,calc((var(--room, 0px) - 22px - 1px - 100cqw * 2 / 3 - 44px) / 5),68px);
+   --row-height:clamp(46px,calc((var(--room, 0px) - var(--section-gap) - 1px - 100cqw * 2 / 3) / 5),80px);
    grid-template-rows:none;
    grid-auto-rows:minmax(var(--row-height),auto);
  }

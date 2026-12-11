@@ -1,7 +1,9 @@
 const work = document.querySelector('.work');
+const main = work.closest('main');
 function fitColumns() {
   const top = work.getBoundingClientRect().top + window.scrollY;
-  work.style.setProperty('--room', Math.max(0, document.documentElement.clientHeight - top - 18) + 'px');
+  const bottomPadding = parseFloat(getComputedStyle(main).paddingBottom);
+  work.style.setProperty('--room', Math.max(0, document.documentElement.clientHeight - top - bottomPadding) + 'px');
 }
 new ResizeObserver(fitColumns).observe(document.querySelector('header'));
 new ResizeObserver(fitColumns).observe(document.querySelector('h1'));
